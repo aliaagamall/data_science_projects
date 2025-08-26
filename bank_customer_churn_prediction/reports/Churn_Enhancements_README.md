@@ -1,128 +1,54 @@
-# Bank Customer Churn Prediction Project
+# 🏦 Bank Customer Churn Prediction  
 
-**Author:** Aliaa Gamal  
-
-This project predicts whether a bank customer will churn (leave) or stay using a machine learning model, based on the [Bank Customer Churn Records](data/Customer-Churn-Records.csv) dataset from [Kaggle](https://www.kaggle.com/datasets/radheshyamkollipara/bank-customer-churn/data). The goal is to identify key churn drivers and enable targeted retention strategies.
-
----
-
-## Content Structure
-
-- [Project Overview](#project-overview)
-- [Dashboard](#dashboard)
-- [App Interface](#app-interface)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Project Structure](#project-structure)
-- [Reports](#reports)
-- [Contributing](#contributing)
----
-
-## Project Overview
-
-The project leverages a dataset of 10,000 customer records to predict churn (`Exited`) using features like age, balance, and complaints. A Logistic Regression model achieved 100% accuracy on the test set, and the solution is deployed using Streamlit.
+## 📌 Overview  
+This project predicts **customer churn** (whether a bank customer will leave) using machine learning.  
+We implemented and compared Logistic Regression, Random Forest, and XGBoost, and enhanced the pipeline with advanced evaluation metrics, class imbalance handling, and model interpretability (SHAP).  
 
 ---
 
-## Dashboard
-
-The project includes a Power BI dashboard to visualize key churn metrics and insights. The dashboard is available in the `dashboard` folder as `Bank Customer Churn Dashboard.pbix` and a PDF export as `Bank Customer Churn Dashboard.pdf`.
-
-**Dashboard**:  
-![Dashboard Screenshot](./images/bank_customer_churn_dashboard.jpeg)
+## 📊 Dataset  
+- **Source:** [Kaggle – Bank Customer Churn Dataset](https://www.kaggle.com/datasets/radheshyamkollipara/bank-customer-churn)  
+- **Size:** 10,000 customers  
+- **Target Variable:** `Exited` (1 = churned, 0 = stayed)  
 
 ---
 
-## App Interface
+## 🚀 Work Done  
+- **Data Preprocessing**
+  - Dropped irrelevant columns (`CustomerId`, `Surname`, `RowNumber`).  
+  - One-hot encoding for categorical features (`Gender`, `Geography`, `Card Type`).  
+  - Applied **SMOTE** to handle class imbalance.  
 
-The Streamlit app provides an interactive interface to predict churn for new customer data. Run the app using the instructions below to explore its features.
+- **Modeling**
+  - Implemented **Logistic Regression, Random Forest, XGBoost**.  
+  - Compared models on Accuracy, Precision, Recall, and F1-score.  
+  - **Logistic Regression** emerged as the best model.  
 
-**App Interface**:  
-![App Interface Screenshot](./images/customer_churn_prediction_app_interface.PNG)
+- **Advanced Evaluation**
+  - ROC-AUC, Precision-Recall AUC, Balanced Accuracy.  
+  - Plots: ROC Curve, Precision-Recall Curve, Confusion Matrix.  
 
----
+- **Interpretability**
+  - SHAP (SHapley Additive Explanations) for feature importance.  
+  - Identified **top drivers of churn** (e.g., complaints, inactivity, products held).  
 
-## Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/aliaagamall/data_science_projects.git
-   cd Bank_Customer_Churn
-   ```
-
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
----
-
-## Usage
-
-1. Run the Streamlit app:
-   ```bash
-   streamlit run src/app.py
-   ```
-
-2. Open the app in your browser (default: `http://localhost:8501`) to predict churn for new customer data.
-
-3. Explore the Jupyter notebook for detailed analysis:
-   - `notebooks/BANK_Customer_Churn.ipynb`
+- **Model Persistence**
+  - Saved trained model (`model.pkl`) and scaler (`scaler.pkl`) with `joblib`.  
 
 ---
 
-## Project Structure
-
-```
-Bank_Customer_Churn/
-├── dashboard/
-│   ├── BANK Customer Churn Dashboard.pbix
-│   └── BANK Customer Churn Dashboard.pdf
-├── data/
-│   └── Customer-Churn-Records.csv
-├── images/
-│   ├── CreditScore_Distribution.png
-│   ├── Age_Distribution.png
-│   └── (other images from reports)
-├── models/
-│   ├── model.pkl
-│   └── scaler.pkl
-├── notebooks/
-│   └── BANK_Customer_Churn.ipynb
-├── reports/
-│   ├── Report 1 Project Overview And Goal.md
-│   ├── Report 2 Exploratory Data Analysis.md
-│   ├── Report 3 Data Cleaning and Preprocessing.md
-│   └── Report 4 Modeling.md
-├── src/
-│   ├── app.py
-│   ├── config.py
-│   ├── model.py
-│   └── test_model.ipynb
-├── .gitignore
-├── Dockerfile
-├── README.md
-└── requirements.txt
-```
+## 📈 Results (Best Model: Logistic Regression)  
+| Metric              | Score   |
+|----------------------|---------|
+| Accuracy             | **0.991** |
+| Precision (Class 1)  | **0.995** |
+| Recall (Class 1)     | **0.958** |
+| F1-Score (Class 1)   | **0.976** |
+| ROC-AUC              | **0.998** |
+| PR-AUC               | **0.995** |
+| Balanced Accuracy    | **0.979** |
 
 ---
 
-## Reports
 
-Detailed reports are available in the `reports` folder:
-1. [Project Overview](reports/Report%201%20Project%20Overview%20And%20Goal.md)
-2. [Exploratory Data Analysis](reports/Report%202%20Exploratory%20Data%20Analysis.md)
-3. [Data Cleaning and Preprocessing](reports/Report%203%20Data%20Cleaning%20and%20Preprocessing.md)
-4. [Modeling](reports/Report%204%20Modeling.md)
 
----
-
-## Contributing
-
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/your-feature`).
-3. Commit your changes (`git commit -m "Add your feature"`).
-4. Push to the branch (`git push origin feature/your-feature`).
-5. Open a pull request.
-
----
